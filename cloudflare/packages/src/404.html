@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 - Page Not Found</title>
+<style>
+  body {
+    background-color: #1a1a1a;
+    color: #c0c0c0;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .error-container {
+    text-align: left;
+    max-width: 800px;
+    width: 80%;
+    padding: 40px;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+    margin: 0 20px;
+  }
+  .error-header {
+    color: #ff5555;
+    margin: 0 0 20px 0;
+  }
+  .error-content {
+    margin-top: 10px;
+  }
+  .error-highlight {
+    color: #ff5555;
+  }
+  .error-warning {
+    color: #ffdd57; /* Yellow color for the warning */
+  }
+</style>
+</head>
+<body>
+<div class="error-container">
+  <p class="error-header">Error Report: Page Not Found</p>
+  <div class="error-content">
+    <p>at <span class="error-highlight">[Java NullPointerException]:</span> Attempt to read from field 'item.name' on a null object reference</p>
+    <p>at <span class="error-highlight">[C++ Segmentation Fault]:</span> 0x762 trying to access 0x0</p>
+    <p>at <span class="error-highlight">[Python IndentationError]:</span> unexpected indent, line 23</p>
+    <p>ERROR 404: <span class="error-warning">Websites should not quit, but yours did!</span></p>
+  </div>
+</div>
+</body>
+</html>

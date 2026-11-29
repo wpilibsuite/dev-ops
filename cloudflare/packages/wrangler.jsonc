@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "packages",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "packages.wpilib.org", "custom_domain": true }],
+  "observability": { "enabled": true },
+
+  // Treat the 404 page as a string module so it can be imported directly.
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "packages-bucket"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "packages-bucket-logs",
+      "database_id": "19134eaa-c2a9-4664-b452-26800cd983be",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "wpilib-packages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply packages-bucket-logs --local",
+    "db:migrate:remote": "wrangler d1 migrations apply packages-bucket-logs --remote",
+    "db:logs:local": "wrangler d1 execute packages-bucket-logs --local --command \"SELECT * FROM downloads ORDER BY id DESC LIMIT 20\"",
+    "seed:local": "python3 scripts/seed.py",
+    "test": "uv run pytest"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
+  }
+}
