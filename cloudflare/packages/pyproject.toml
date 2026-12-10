@@ -1,0 +1,17 @@
+[project]
+name = "wpilib-packages-tests"
+version = "0"
+description = "End-to-end tests for the WPILib packages worker"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts", "tests"]
+addopts = "-ra --strict-markers"
